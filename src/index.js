@@ -1,5 +1,8 @@
-import Resolver from '@forge/resolver';
-import api, { route, storage } from '@forge/api';
+import ResolverModule from '@forge/resolver';
+import apiModule, { route, storage } from '@forge/api';
+
+const Resolver = ResolverModule.default || ResolverModule;
+const api = apiModule.default || apiModule;
 import { scoreIssue, summarise } from './scoring.js';
 
 const resolver = new Resolver();
