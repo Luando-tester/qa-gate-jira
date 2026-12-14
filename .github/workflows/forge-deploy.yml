@@ -1,6 +1,8 @@
 name: Forge deploy
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -17,8 +19,15 @@ jobs:
       - run: npm test
       - run: npx forge settings set usage-analytics false || true
       - run: npx forge whoami
-      - run: npx forge register --non-interactive || true
+      - run: npx forge register qa-gate --personal -y --non-interactive || true
+      - run: cat manifest.yml
       - run: npx forge lint || true
       - run: npx forge deploy -e production --non-interactive
       - run: npx forge install -e production --site donguyenthanhluan123.atlassian.net --product jira --non-interactive || npx forge install --upgrade -e production --site donguyenthanhluan123.atlassian.net --product jira --non-interactive
-      - run: cat manifest.yml
+      - name: commit manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add manifest.yml
+          git diff --cached --quiet || git commit -m "Register Forge app id"
+          git push || true
