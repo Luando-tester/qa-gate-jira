@@ -6,6 +6,7 @@ modules:
         function: resolver
       render: native
       title: QA Gate
+      icon: https://developer.atlassian.com/platform/forge/images/forge-logo.svg
   jira:projectPage:
     - key: qa-gate-project-page
       resource: main
@@ -13,6 +14,7 @@ modules:
         function: resolver
       render: native
       title: QA Gate Dashboard
+      icon: https://developer.atlassian.com/platform/forge/images/forge-logo.svg
   function:
     - key: resolver
       handler: index.handler
@@ -25,7 +27,5 @@ permissions:
     - storage:app
 app:
   runtime:
-    name: nodejs22
-  # PLACEHOLDER id — `forge register` assigns the real id after Luân logs in.
-  # Replace this value with the registered id before `forge deploy`.
-  id: ari:cloud:ecosystem::app/dfaf4669-0ba0-4ffa-be77-4b3276704a6a
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/7d8cfa3a-af3f-4a14-8545-38d4fd7052da
