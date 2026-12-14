@@ -15,7 +15,7 @@ const LEVEL_LABEL = {
 function ScoreLozenge({ score, level }) {
   return (
     <Inline space="space.100" alignInline="start">
-      <Text><strong>{score}/100</strong></Text>
+      <Text>{score}/100</Text>
       <Lozenge appearance={LEVEL_APPEARANCE[level] || 'default'}>{LEVEL_LABEL[level] || level}</Lozenge>
     </Inline>
   );
@@ -105,7 +105,7 @@ function ProjectPage({ projectKey }) {
           <Heading size="medium">Needs QA attention (worst first)</Heading>
           {below.map((i) => (
             <Text key={i.key}>
-              <strong>{i.key}</strong> — {i.score}/100 · {LEVEL_LABEL[i.level]} ·{' '}
+              {i.key} — {i.score}/100 · {LEVEL_LABEL[i.level]} ·{' '}
               {i.checks.filter((c) => !c.passed).map((c) => c.label).join('; ')}
             </Text>
           ))}
