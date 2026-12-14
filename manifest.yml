@@ -1,0 +1,31 @@
+modules:
+  jira:issuePanel:
+    - key: qa-gate-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: QA Gate
+  jira:projectPage:
+    - key: qa-gate-project-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: QA Gate Dashboard
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
+app:
+  runtime:
+    name: nodejs22
+  # PLACEHOLDER id — `forge register` assigns the real id after Luân logs in.
+  # Replace this value with the registered id before `forge deploy`.
+  id: ari:cloud:ecosystem::app/dfaf4669-0ba0-4ffa-be77-4b3276704a6a
