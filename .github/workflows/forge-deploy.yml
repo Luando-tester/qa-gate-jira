@@ -23,6 +23,7 @@ jobs:
       - run: npx forge lint || true
       - run: npx forge deploy -e production --non-interactive
       - run: npx forge install -e production --site donguyenthanhluan123.atlassian.net --product jira --non-interactive || npx forge install --upgrade -e production --site donguyenthanhluan123.atlassian.net --product jira --non-interactive
+      - run: node scripts/seed-demo-issues.mjs
       - name: commit manifest
         run: |
           git config user.name "github-actions[bot]"
