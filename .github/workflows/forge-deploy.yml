@@ -5,6 +5,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
+      CI: "true"
       FORGE_EMAIL: donguyenthanhluan123@gmail.com
       FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
     steps:
@@ -14,6 +15,7 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts || npm install --ignore-scripts
       - run: npm test
+      - run: npx forge settings set usage-analytics false || true
       - run: npx forge whoami
       - run: npx forge register --non-interactive || true
       - run: npx forge lint || true
