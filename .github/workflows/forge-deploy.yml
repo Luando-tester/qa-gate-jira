@@ -19,7 +19,8 @@ jobs:
       - run: npm test
       - run: npx forge settings set usage-analytics false || true
       - run: npx forge whoami
-      - run: npx forge register qa-gate --personal -y --non-interactive || true
+      - run: npx forge developer-spaces create pepperresearch --non-interactive --json || npx forge developer-spaces list --non-interactive || true
+      - run: npx forge register qa-gate -y --non-interactive || true
       - run: cat manifest.yml
       - run: npx forge lint || true
       - run: npx forge deploy -e production --non-interactive
