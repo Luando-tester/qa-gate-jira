@@ -51,7 +51,7 @@ npx forge lint      # Forge manifest + source validation
 ```bash
 cd qa-gate-jira
 forge login                 # or FORGE_EMAIL + FORGE_API_TOKEN
-forge register              # assigns the real app id (replaces placeholder in manifest.yml)
+forge register              # app already registered; manifest.yml carries the real app id
 forge deploy -e production
 forge install -e production --site <your-site>.atlassian.net --product jira
 # then create a public installation link for the judges:

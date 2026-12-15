@@ -51,7 +51,8 @@ resolver.define('getSettings', async () => {
 });
 
 resolver.define('saveSettings', async ({ payload }) => {
-  const threshold = Math.min(100, Math.max(0, Number(payload.threshold) || 80));
+  const raw = Number(payload.threshold);
+  const threshold = Math.min(100, Math.max(0, Number.isFinite(raw) ? raw : 80));
   await storage.set('qa-gate-settings', { threshold });
   return { threshold };
 });
